@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PS4 FFA Dispatcher v32c</title>
+<title>PS4 FFA Dispatcher v32y</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
   :root {
@@ -13,14 +13,10 @@
     --fg:       #e2e8f0;
     --muted:    #64748b;
     --head-bg:  #1a2235;
-    --c-wobkot: #3b82f6;
-    --c-slopkit:#8b5cf6;
-    --c-netctrl:    #06b6d4;
-    --c-doublefree:     #f59e0b;
-    --c-psfree: #10b981;
-    --c-badhoist: #ec4899;
-    --c-relapse:   #f97316;
-    --c-afterglow:    #ef4444;
+    --c-wobkot:     #3b82f6;
+    --c-doublefree: #f59e0b;
+    --c-psfree:     #10b981;
+    --c-badhoist:   #ec4899;
     --r: 8px;
     color-scheme: dark;
   }
@@ -55,7 +51,6 @@
   /* ═══════════════════════════════
      Показываем нужный вид
   ═══════════════════════════════ */
-  /* по умолчанию — оба скрыты, JS выберет нужный */
   .desktop-view { display: none; }
   .mobile-view  { display: none; }
 
@@ -78,27 +73,25 @@
   h1 { font-size: clamp(1.2rem, 2.5vw, 1.7rem); font-weight: 700; letter-spacing: -.02em; }
   .sub { font-size: .72rem; color: var(--muted); letter-spacing: .07em; text-transform: uppercase; font-weight: 500; }
 
-  /* сетка карточек */
   .chain-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: .75rem;
   }
 
-  /* одна карточка */
   .chain-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--r);
     padding: 1rem 1.1rem;
     display: flex; flex-direction: column; gap: .65rem;
-    border-left: 3px solid var(--c-wobkot);
+    border-left: 3px solid var(--accent, var(--c-wobkot));
   }
 
   .chain-name {
     font-family: 'JetBrains Mono', monospace;
     font-size: 1rem; font-weight: 700;
-    color: var(--c-wobkot);
+    color: var(--accent, var(--c-wobkot));
     letter-spacing: .01em;
     text-transform: capitalize;
   }
@@ -135,14 +128,7 @@
   }
   .note { font-size: .75rem; color: var(--muted); }
 
-  .legend {
-    display: flex; flex-wrap: wrap; gap: .4rem .8rem;
-    padding: .8rem 1rem; background: var(--head-bg); border-top: 1px solid var(--border);
-  }
-  .legend-item { display: flex; align-items: center; gap: .4rem; font-size: .78rem; color: var(--muted); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
   footer { font-size: .72rem; color: var(--muted); text-align: center; }
-
 
   /* ═══════════════════════════════
      MOBILE — приложение (< 700px)
@@ -164,7 +150,6 @@
 
   .m-body { flex: 1; overflow-y: auto; padding-bottom: env(safe-area-inset-bottom, 1rem); display: flex; flex-direction: column; }
 
-  /* Список кнопок */
   .m-list { padding: .5rem; display: flex; flex-direction: column; gap: .5rem; }
 
   .m-btn {
@@ -180,7 +165,6 @@
     border-color: var(--sel-color, var(--c-wobkot));
     background: color-mix(in srgb, var(--sel-color, var(--c-wobkot)) 12%, var(--surface));
   }
-  /* цветная полоса слева */
   .m-btn-stripe {
     width: 5px; align-self: stretch; flex-shrink: 0;
     background: var(--sel-color, var(--c-wobkot));
@@ -199,7 +183,6 @@
   }
   .m-arrow { color: var(--muted); font-size: 1.25rem; flex-shrink: 0; line-height: 1; }
 
-  /* Детальная панель */
   .m-detail {
     display: none; flex-direction: column;
     position: absolute; inset: 0;
@@ -268,7 +251,21 @@
   .m-alias-arrow { color: var(--muted); }
   .m-alias-src { color: var(--muted); }
 
-  /* позиционирование для слайда детали */
+  /* алиасы на desktop-карточке */
+  .chain-alias-label {
+    font-size: .62rem; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: .25rem;
+  }
+  .alias-table { display: flex; flex-direction: column; gap: .2rem; }
+  .alias-row {
+    display: flex; align-items: center; gap: .5rem;
+    font-family: 'JetBrains Mono', monospace; font-size: .72rem;
+  }
+  .alias-fw { font-weight: 700; color: var(--fg); min-width: 3rem; }
+  .alias-arr { color: var(--muted); }
+  .alias-src { color: var(--muted); }
+
   #mobileApp { position: relative; overflow: hidden; }
 </style>
 </head>
@@ -280,16 +277,16 @@
 <div class="desktop-view">
   <div class="wrap">
     <header>
-      <div class="sub">ps4ffa · build v32c</div>
+      <div class="sub">ps4ffa · build v32y</div>
       <h1>Dispatcher — цепочки и прошивки</h1>
     </header>
     <div class="chain-grid">
 
-      <div class="chain-card">
+      <div class="chain-card" style="--accent:var(--c-doublefree)">
         <div class="chain-name">doublefree</div>
         <div>
           <div class="chain-section-label">Прошивки</div>
-          <div class="fwlist"><span class="fw">5.05 – 5.07</span><span class="fw">10.00 – 10.50</span><span class="fw">13.00</span></div>
+          <div class="fwlist"><span class="fw">5.05 – 5.07</span></div>
         </div>
         <div>
           <div class="chain-section-label">Точка входа</div>
@@ -297,11 +294,11 @@
         </div>
       </div>
 
-      <div class="chain-card">
+      <div class="chain-card" style="--accent:var(--c-psfree)">
         <div class="chain-name">psfree</div>
         <div>
           <div class="chain-section-label">Прошивки</div>
-          <div class="fwlist"><span class="fw">6.00 – 6.71</span><span class="fw">7.00 – 9.60</span></div>
+          <div class="fwlist"><span class="fw">6.00 – 6.71</span><span class="fw">7.00 – 8.99</span></div>
         </div>
         <div>
           <div class="chain-section-label">Точка входа</div>
@@ -309,7 +306,7 @@
         </div>
       </div>
 
-      <div class="chain-card">
+      <div class="chain-card" style="--accent:var(--c-badhoist)">
         <div class="chain-name">badhoist</div>
         <div>
           <div class="chain-section-label">Прошивки</div>
@@ -321,68 +318,35 @@
         </div>
       </div>
 
-      <div class="chain-card">
+      <div class="chain-card" style="--accent:var(--c-wobkot)">
         <div class="chain-name">wobkot</div>
         <div>
           <div class="chain-section-label">Прошивки</div>
-          <div class="fwlist"><span class="fw" style="opacity:0.45;text-decoration:line-through">заморожен</span></div>
+          <div class="fwlist"><span class="fw">9.00 – 14.02</span></div>
         </div>
         <div>
           <div class="chain-section-label">Точка входа</div>
           <div class="chain-url">ran/wobkot/index.html</div>
         </div>
-      </div>
-
-      <div class="chain-card">
-        <div class="chain-name">slopkit</div>
         <div>
-          <div class="chain-section-label">Прошивки</div>
-          <div class="fwlist"><span class="fw">11.00 – 11.52</span></div>
+          <div class="chain-alias-label">Алиасы офсетов (impl_map Proxy)</div>
+          <div class="alias-table">
+            <div class="alias-row"><span class="alias-fw">9.03</span><span class="alias-arr">→</span><span class="alias-src">9.00</span></div>
+            <div class="alias-row"><span class="alias-fw">9.50</span><span class="alias-arr">→</span><span class="alias-src">9.03 → 9.00</span></div>
+            <div class="alias-row"><span class="alias-fw">10.50</span><span class="alias-arr">→</span><span class="alias-src">10.00</span></div>
+            <div class="alias-row"><span class="alias-fw">11.02</span><span class="alias-arr">→</span><span class="alias-src">11.00</span></div>
+            <div class="alias-row"><span class="alias-fw">12.50</span><span class="alias-arr">→</span><span class="alias-src">12.00</span></div>
+            <div class="alias-row"><span class="alias-fw">13.02</span><span class="alias-arr">→</span><span class="alias-src">13.00</span></div>
+            <div class="alias-row"><span class="alias-fw">13.50</span><span class="alias-arr">→</span><span class="alias-src">13.02 → 13.00</span></div>
+            <div class="alias-row"><span class="alias-fw">13.52</span><span class="alias-arr">→</span><span class="alias-src">13.50 → 13.00</span></div>
+            <div class="alias-row"><span class="alias-fw">14.02</span><span class="alias-arr">→</span><span class="alias-src">14.00</span></div>
+          </div>
         </div>
-        <div>
-          <div class="chain-section-label">Точка входа</div>
-          <div class="chain-url">ran/slopkit/index.html</div>
-        </div>
-      </div>
-
-      <div class="chain-card">
-        <div class="chain-name">netctrl</div>
-        <div>
-          <div class="chain-section-label">Прошивки</div>
-          <div class="fwlist"><span class="fw">12.00 – 12.52</span></div>
-        </div>
-        <div>
-          <div class="chain-section-label">Точка входа</div>
-          <div class="chain-url">ran/netctrl/index.html</div>
-        </div>
-      </div>
-
-      <div class="chain-card">
-        <div class="chain-name">relapse</div>
-        <div>
-          <div class="chain-section-label">Прошивки</div>
-          <div class="fwlist"><span class="fw">13.02 – 13.52</span></div>
-        </div>
-        <div>
-          <div class="chain-section-label">Точка входа</div>
-          <div class="chain-url">ran/relapse/jb.html?log=1</div>
-        </div>
-      </div>
-
-      <div class="chain-card">
-        <div class="chain-name">afterglow</div>
-        <div>
-          <div class="chain-section-label">Прошивки</div>
-          <div class="fwlist"><span class="fw">14.00</span><span class="fw">14.02</span></div>
-        </div>
-        <div>
-          <div class="chain-section-label">Точка входа</div>
-          <div class="chain-url">ran/afterglow/exploit.html?log=1&amp;afterglow=run&amp;mode=goldhen&amp;noguard=1</div>
-        </div>
+        <div class="note">Proxy ищет офсет вниз по minor до нахождения</div>
       </div>
 
     </div>
-    <footer>ps4ffa v32c · 8 цепочек · FW 5.05 – 14.02 (wobkot заморожен)</footer>
+    <footer>ps4ffa v32y · 4 цепочки · FW 5.05 – 14.02</footer>
   </div>
 </div>
 
@@ -393,13 +357,13 @@
 
   <div class="m-header">
     <div class="m-title">PS4 FFA — Цепочки</div>
-    <div class="m-sub">v32c · 8 цепочек · FW 5.05 – 14.02</div>
+    <div class="m-sub">v32y · 4 цепочки · FW 5.05 – 14.02</div>
   </div>
 
   <div class="m-body">
     <div class="m-list" id="chainList">
 
-      <div class="m-btn" style="--sel-color:var(--c-wobkot)" onclick="openChain('doublefree')">
+      <div class="m-btn" style="--sel-color:var(--c-doublefree)" onclick="openChain('doublefree')">
         <div class="m-btn-stripe"></div>
         <div class="m-btn-content">
           <span class="m-btn-name">doublefree</span>
@@ -407,7 +371,7 @@
         </div>
       </div>
 
-      <div class="m-btn" style="--sel-color:var(--c-wobkot)" onclick="openChain('psfree')">
+      <div class="m-btn" style="--sel-color:var(--c-psfree)" onclick="openChain('psfree')">
         <div class="m-btn-stripe"></div>
         <div class="m-btn-content">
           <span class="m-btn-name">psfree</span>
@@ -415,7 +379,7 @@
         </div>
       </div>
 
-      <div class="m-btn" style="--sel-color:var(--c-wobkot)" onclick="openChain('badhoist')">
+      <div class="m-btn" style="--sel-color:var(--c-badhoist)" onclick="openChain('badhoist')">
         <div class="m-btn-stripe"></div>
         <div class="m-btn-content">
           <span class="m-btn-name">badhoist</span>
@@ -427,38 +391,6 @@
         <div class="m-btn-stripe"></div>
         <div class="m-btn-content">
           <span class="m-btn-name">wobkot</span>
-          <span class="m-arrow">›</span>
-        </div>
-      </div>
-
-      <div class="m-btn" style="--sel-color:var(--c-wobkot)" onclick="openChain('slopkit')">
-        <div class="m-btn-stripe"></div>
-        <div class="m-btn-content">
-          <span class="m-btn-name">slopkit</span>
-          <span class="m-arrow">›</span>
-        </div>
-      </div>
-
-      <div class="m-btn" style="--sel-color:var(--c-wobkot)" onclick="openChain('netctrl')">
-        <div class="m-btn-stripe"></div>
-        <div class="m-btn-content">
-          <span class="m-btn-name">netctrl</span>
-          <span class="m-arrow">›</span>
-        </div>
-      </div>
-
-      <div class="m-btn" style="--sel-color:var(--c-wobkot)" onclick="openChain('relapse')">
-        <div class="m-btn-stripe"></div>
-        <div class="m-btn-content">
-          <span class="m-btn-name">relapse</span>
-          <span class="m-arrow">›</span>
-        </div>
-      </div>
-
-      <div class="m-btn" style="--sel-color:var(--c-wobkot)" onclick="openChain('afterglow')">
-        <div class="m-btn-stripe"></div>
-        <div class="m-btn-content">
-          <span class="m-btn-name">afterglow</span>
           <span class="m-arrow">›</span>
         </div>
       </div>
@@ -481,20 +413,23 @@
 var CHAINS = {
   doublefree: {
     cls: 'doublefree',
-    fwsDisplay: ['5.05 – 5.07', '10.00 – 10.50', '13.00'],
-    fwNote: 'Три диапазона: 5.05–5.07, 10.00–10.50 и 13.00',
-    cond: 'fwNum >= 5.05 && fwNum <= 5.07\nfwNum >= 10.00 && fwNum <= 10.50\nfwNum === 13.00',
+    color: 'var(--c-doublefree)',
+    fwsDisplay: ['5.05 – 5.07'],
+    fwNote: 'Только 5.05, 5.06 и 5.07',
+    cond: 'fwNum >= 5.05 && fwNum <= 5.07',
     url: 'ran/doublefree/index.html'
   },
   psfree: {
     cls: 'psfree',
-    fwsDisplay: ['6.00 – 6.71', '7.00 – 9.60'],
-    fwNote: 'Два диапазона: 6.00–6.71 и 7.00–9.60 (кроме 6.72)',
-    cond: 'fwNum >= 6.00 && fwNum < 6.72\nfwNum >= 7.00 && fwNum <= 9.60',
+    color: 'var(--c-psfree)',
+    fwsDisplay: ['6.00 – 6.71', '7.00 – 8.99'],
+    fwNote: 'Два диапазона: 6.00–6.71 и 7.00–8.99 (кроме 6.72)',
+    cond: 'fwNum >= 6.00 && fwNum < 6.72\nfwNum >= 7.00 && fwNum < 9.00',
     url: 'ran/psfree/index.html'
   },
   badhoist: {
     cls: 'badhoist',
+    color: 'var(--c-badhoist)',
     fws: ['6.72'],
     fwNote: 'Только одна версия',
     cond: 'fwNum === 6.72',
@@ -502,57 +437,27 @@ var CHAINS = {
   },
   wobkot: {
     cls: 'wobkot',
-    fws: ['заморожен'],
-    fwNote: 'Цепочка присутствует в хосте, но не обслуживает прошивки',
-    cond: '— (заморожен)',
-    url: 'ran/wobkot/index.html'
-  },
-  slopkit: {
-    cls: 'slopkit',
-    fwsDisplay: ['11.00 – 11.52'],
-    fwNote: 'Диапазон 11.00–11.52',
-    cond: 'fwNum === 11.02\nfwNum >= 11.00 && fwNum <= 11.52',
-    url: 'ran/slopkit/index.html',
+    color: 'var(--c-wobkot)',
+    fwsDisplay: ['9.00 – 14.02'],
+    fwNote: 'Все версии от 9.00 до 14.02 включительно',
+    cond: 'fwNum >= 9.00 && fwNum <= 14.02',
+    url: 'ran/wobkot/index.html',
     aliases: [
+      {fw: '9.03',  from: '9.00'},
+      {fw: '9.50',  from: '9.03 → 9.00'},
+      {fw: '10.50', from: '10.00'},
       {fw: '11.02', from: '11.00'},
-      {fw: '11.52', from: '11.50'}
-    ]
-  },
-  netctrl: {
-    cls: 'netctrl',
-    fwsDisplay: ['12.00 – 12.52'],
-    fwNote: 'Диапазон 12.00–12.52',
-    cond: 'fwNum >= 12.00 && fwNum <= 12.52',
-    url: 'ran/netctrl/index.html',
-    aliases: [
-      {fw: '12.02', from: '12.00'},
-      {fw: '12.52', from: '12.50'}
-    ]
-  },
-  relapse: {
-    cls: 'relapse',
-    fwsDisplay: ['13.02 – 13.52'],
-    fwNote: 'Диапазон 13.02–13.52',
-    cond: 'fwNum >= 13.02 && fwNum <= 13.52',
-    url: 'ran/relapse/jb.html?log=1',
-    aliases: [
+      {fw: '12.50', from: '12.00'},
       {fw: '13.02', from: '13.00'},
-      {fw: '13.04', from: '13.00'},
-      {fw: '13.52', from: '13.50'}
-    ]
-  },
-  afterglow: {
-    cls: 'afterglow',
-    fws: ['14.00', '14.02'],
-    fwNote: 'Точечные совпадения',
-    cond: 'fwNum === 14.00 || fwNum === 14.02',
-    url: 'ran/afterglow/exploit.html?log=1&afterglow=run&mode=goldhen&noguard=1'
+      {fw: '13.50', from: '13.02 → 13.00'},
+      {fw: '13.52', from: '13.50 → 13.00'},
+      {fw: '14.02', from: '14.00'}
+    ],
+    aliasNote: 'impl_map Proxy ищет офсет вниз по minor до нахождения'
   }
 };
 
-// Кнопка «Назад» браузера/Android закрывает панель через history
 window.addEventListener('popstate', function() {
-  // При возврате назад (свайп или кнопка) — очищаем сохранённую цепочку
   try { sessionStorage.removeItem('openChain'); } catch(e) {}
   var panel = document.getElementById('detailPanel');
   if (panel && panel.classList.contains('visible')) {
@@ -560,7 +465,6 @@ window.addEventListener('popstate', function() {
   }
 });
 
-// Свайп вправо (стандартный жест «назад» на мобильных)
 (function() {
   var startX = 0, startY = 0;
   document.addEventListener('touchstart', function(e) {
@@ -585,8 +489,7 @@ function openChain(key) {
   var badge = document.getElementById('detailBadge');
   var body  = document.getElementById('detailBody');
 
-  var clsColorMap = {doublefree:'doublefree',psfree:'psfree',badhoist:'badhoist',wobkot:'wobkot',slopkit:'slopkit',netctrl:'netctrl',relapse:'relapse',afterglow:'afterglow'};
-  badge.innerHTML = '<span class="m-btn-name" style="color:var(--c-wobkot)">' + key + '</span>';
+  badge.innerHTML = '<span class="m-btn-name" style="color:' + ch.color + '">' + key + '</span>';
 
   var chips = (ch.fwsDisplay || ch.fws).map(function(fw) {
     return '<span class="m-fw-chip">' + fw + '</span>';
@@ -611,8 +514,8 @@ function openChain(key) {
     (ch.aliases ? (
       '<hr class="m-divider">' +
       '<div class="m-section">' +
-        '<div class="m-section-label">Алиасы прошивок</div>' +
-        '<div class="m-alias-note">Нет собственных офсетов — берёт от другой версии</div>' +
+        '<div class="m-section-label">Алиасы офсетов (impl_map Proxy)</div>' +
+        '<div class="m-alias-note">' + (ch.aliasNote || 'Нет собственных офсетов — берёт от другой версии') + '</div>' +
         '<div class="m-alias-list">' +
           ch.aliases.map(function(a) {
             return '<div class="m-alias-row"><span class="m-alias-fw">' + a.fw + '</span><span class="m-alias-arrow">→</span><span class="m-alias-src">' + a.from + '</span></div>';
@@ -630,20 +533,16 @@ function closeDetail() {
   document.getElementById('detailPanel').classList.remove('visible');
 }
 
-// Определяем устройство по userAgent — надёжнее чем CSS по ширине iframe
 (function() {
   var ua = navigator.userAgent || '';
   var isMobile = /Android|iPhone|iPad|iPod|Mobile|IEMobile|BlackBerry|Opera Mini/i.test(ua)
-    || (navigator.maxTouchPoints > 1 && /Mac/.test(ua)); // iPad с iPadOS
+    || (navigator.maxTouchPoints > 1 && /Mac/.test(ua));
   document.body.classList.add(isMobile ? 'is-mobile' : 'is-desktop');
 
-  // Восстанавливаем детальную панель только при reload (pull-to-refresh)
   var isReload = false;
   try {
-    // Современный API
     var navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
     if (navEntries && navEntries.length && navEntries[0].type === 'reload') isReload = true;
-    // Старый API (iOS Safari)
     else if (performance.navigation && performance.navigation.type === 1) isReload = true;
   } catch(e) {}
 
@@ -660,7 +559,6 @@ function closeDetail() {
       }, 0);
     }
   } else {
-    // Не reload — очищаем сохранённое состояние
     try { sessionStorage.removeItem('openChain'); } catch(e) {}
   }
 })();

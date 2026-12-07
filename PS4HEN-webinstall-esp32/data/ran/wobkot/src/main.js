@@ -74,10 +74,16 @@ async function main() {
 
   version.init();
 
-  if (version.console !== 4) {
-    throw new Error(`Unsupported console ${version.console} (PS4 only)`);
+  switch (version.console) {
+    case 4:
+      await load_script('src/ps4/impl.js');
+      break;
+    case 5:
+      await load_script('src/ps5/impl.js');
+      break;
+    default:
+      throw new Error(`Unsupported console ${version.console}`);
   }
-  await load_script('src/ps4/impl.js');
 
   await load_script('src/userland.js');
   await userland_main();
